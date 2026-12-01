@@ -1,0 +1,23 @@
+# Build output
+build/
+build_v*/
+managed_components/
+
+# Generated / machine-specific config
+sdkconfig
+sdkconfig.old
+sdkconfig.defaults.local
+.clangd
+.vscode/
+
+# Secrets and generated artifacts
+certs/
+images/
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+tests/logs/
+.DS_Store
+*.log

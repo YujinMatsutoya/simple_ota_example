@@ -1,0 +1,14 @@
+# Target and flash layout: two OTA app slots on a 4MB flash.
+CONFIG_IDF_TARGET="esp32"
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+CONFIG_PARTITION_TABLE_TWO_OTA_LARGE=y
+
+# Trust only the self-signed lab certificate embedded from server_certs/ca_cert.pem
+# (passed to esp_http_client as .cert_pem), instead of a certificate bundle.
+# CONFIG_EXAMPLE_USE_CERT_BUNDLE is not set
+
+# OTA server on the laptop. Keep the IP in sync with scripts/make_cert.sh (OTA_HOST_IP).
+CONFIG_EXAMPLE_VERSION_URL="https://192.168.1.177:8070/version.json"
+CONFIG_EXAMPLE_FIRMWARE_UPGRADE_URL="https://192.168.1.177:8070/fw_v2.bin"
+
+# Wi-Fi SSID and password go in sdkconfig.defaults.local (gitignored). See README.
